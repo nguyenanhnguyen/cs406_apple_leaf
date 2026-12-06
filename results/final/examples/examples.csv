@@ -1,0 +1,17 @@
+image,labels
+fca3c5528ed14999.jpg,healthy
+d2fcd6c41a566836.jpg,healthy
+f4adca8ac8b81778.jpg,scab
+c9f5217c4562af34.jpg,scab
+a4a2deec9d6961a1.jpg,frog_eye_leaf_spot
+ee1d870a4a5ce8f2.jpg,frog_eye_leaf_spot
+a8c47d7848ada91f.jpg,rust
+a5a9eac6565854b5.jpg,rust
+801f78399a44e7af.jpg,complex
+f86f85951f9a7042.jpg,complex
+e062d5fc1bb9310b.jpg,powdery_mildew
+8f3a23ed1c27c097.jpg,powdery_mildew
+e156a1cc25ad8797.jpg,powdery_mildew complex
+ae5535c9ca3c2af0.jpg,rust frog_eye_leaf_spot
+9783bb9285407f65.jpg,frog_eye_leaf_spot complex
+bb6192af1a30fd30.jpg,scab frog_eye_leaf_spot

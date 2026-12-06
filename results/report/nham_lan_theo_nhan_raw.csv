@@ -1,0 +1,7 @@
+,pred:healthy,pred:scab,pred:frog_eye_leaf_spot,pred:rust,pred:complex,pred:powdery_mildew
+true:healthy,918,6,0,2,0,0
+true:scab,11,1035,134,1,112,0
+true:frog_eye_leaf_spot,2,99,795,17,155,0
+true:rust,0,1,8,394,40,0
+true:complex,1,74,142,39,333,20
+true:powdery_mildew,6,0,1,0,17,244

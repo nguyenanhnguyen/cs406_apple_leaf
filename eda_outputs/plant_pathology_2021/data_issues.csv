@@ -1,0 +1,4 @@
+issue,detail
+missing_train_csv,D:\z_DaiHoc\HK-V\CS406-XulyAnh\code\do_an\dataset\plant-pathology-2021-fgvc8\train.csv
+missing_train_images,D:\z_DaiHoc\HK-V\CS406-XulyAnh\code\do_an\dataset\plant-pathology-2021-fgvc8\train_images
+missing_test_images,D:\z_DaiHoc\HK-V\CS406-XulyAnh\code\do_an\dataset\plant-pathology-2021-fgvc8\test_images

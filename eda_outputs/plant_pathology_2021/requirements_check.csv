@@ -1,0 +1,9 @@
+criterion,status,evidence,source,next_step
+Phù hợp hướng phân lớp và ứng dụng thực tiễn,PHÙ HỢP VỀ ĐỀ TÀI,Nhận diện bệnh lá táo từ ảnh; có thể giải quyết bài toán thực tiễn.,"DeCuongMonHoc.pdf, trang PDF 3 và 6",Xây dựng và đánh giá hệ thống nhận diện.
+Dữ liệu ảnh và nhãn sử dụng được,CHƯA ĐỦ BẰNG CHỨNG,0 ảnh train hợp lệ có nhãn; 0 dòng CSV.,"Kiểm tra kỹ thuật của EDA, không phải ngưỡng của thầy",Bổ sung dataset hoặc sửa các vấn đề được liệt kê.
+Toàn vẹn dữ liệu và trùng ảnh,CẦN XỬ LÝ / BỔ SUNG,2 vấn đề đầu vào; 0 ảnh lỗi; 0 nhóm trùng xuyên tập; 0 nhóm mâu thuẫn.,"metadata.csv, data_issues.csv, duplicates.csv",Duyệt lỗi và ảnh gần trùng trước khi chia validation.
+Áp dụng kỹ thuật xử lý ảnh,CHƯA KIỂM CHỨNG TRÊN DỮ LIỆU,"Có code đọc ảnh, resize, thống kê pixel; chưa có thực nghiệm chứng minh cải thiện nhận diện.","DeCuongMonHoc.pdf trang PDF 3, 9; bài giảng Week 2–4",So sánh tiền xử lý có/không trên cùng validation.
+Chương trình có chức năng cơ bản của đồ án (5/10),CHƯA HOÀN THÀNH,Notebook hiện là EDA; chưa có mô hình và luồng dự đoán bệnh cho ảnh đầu vào.,DeCuongMonHoc.pdf trang PDF 10,"Huấn luyện, đánh giá, tạo demo nhận ảnh và trả nhãn bệnh."
+Báo cáo đồ án (3/10),MỘT PHẦN,"EDA cung cấp khảo sát và tổng kết; chưa có báo cáo phương pháp, thực nghiệm, kết luận hoàn chỉnh.",DeCuongMonHoc.pdf trang PDF 10–11,"Dùng kết quả EDA cho chương dữ liệu, bổ sung phương pháp và kết quả."
+Slide và trình bày/trả lời câu hỏi (2/10),CHƯA ĐÁNH GIÁ,Không thể xác nhận kỹ năng trình bày bằng kiểm tra dataset.,DeCuongMonHoc.pdf trang PDF 11,"Chuẩn bị slide, demo và bảo vệ lựa chọn phương pháp."
+Rubric riêng của lớp hiện tại,CẦN ĐỐI CHIẾU THÊM,Tài liệu đọc được gồm đề cương 2023 và bài giảng; chưa có rubric riêng định lượng dataset/F1.,documents/,Bổ sung đề bài riêng nếu thầy có phát hành; chưa kết luận đạt toàn bộ đồ án.

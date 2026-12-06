@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo bệnh lá táo</title>
+<style>
+:root{
+  --bg:#f6f7f4; --panel:#ffffff; --ink:#1d2320; --muted:#5d6762; --line:#dfe3de; --soft:#eef1ec;
+  --accent:#2f6f4f; --accent-ink:#ffffff; --warn:#a0522d; --warn-bg:#fbefe6; --ok:#2f7d4f; --bad:#b23a3a;
+  --c-healthy:#3f9a5b; --c-scab:#7b6a2e; --c-frog_eye_leaf_spot:#7a4a8c; --c-rust:#d9772b;
+  --c-complex:#4f6d8f; --c-powdery_mildew:#8a96a3;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121614; --panel:#1b211e; --ink:#e7ece8; --muted:#9aa59f; --line:#2c3530; --soft:#222a26;
+    --accent:#5fb487; --accent-ink:#0f1a14; --warn:#e3a079; --warn-bg:#2e211a; --ok:#6cc792; --bad:#e07a7a;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121614; --panel:#1b211e; --ink:#e7ece8; --muted:#9aa59f; --line:#2c3530; --soft:#222a26;
+  --accent:#5fb487; --accent-ink:#0f1a14; --warn:#e3a079; --warn-bg:#2e211a; --ok:#6cc792; --bad:#e07a7a;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:18px;margin:0}
+header .sub{color:var(--muted);font-size:13px}
+.status{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block}
+.dot.on{background:var(--ok)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:12.5px;color:var(--ink);white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;padding:16px 20px;max-width:1320px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:12px 16px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s}
+.drop.over,.drop:hover{border-color:var(--accent);color:var(--ink)}
+.drop input{display:none}
+.examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.ex{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--soft);padding:0;color:inherit;font:inherit;text-align:left}
+.ex img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.ex span{display:block;font-size:11px;padding:3px 5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
+.tab{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:5px 11px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.viewer{position:relative;background:var(--soft);border-radius:var(--radius);min-height:240px;display:grid;place-items:center;overflow:hidden}
+.viewer img{max-width:100%;max-height:440px;display:block}
+.viewer .empty{color:var(--muted);padding:40px;text-align:center}
+.caption{font-size:12.5px;color:var(--muted);margin-top:6px}
+.pipeline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12px}
+.pipeline .p{padding:4px 8px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.pipeline .arr{color:var(--muted)}
+.verdict{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:34px}
+.lab{display:inline-flex;gap:6px;align-items:center;padding:5px 12px;border-radius:999px;color:#fff;font-weight:600;font-size:13.5px}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:7px 10px;font-size:13px;margin-top:8px}
+.rows{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 58px 92px;gap:10px;align-items:center;padding:7px 8px;border-radius:9px;border:1px solid transparent}
+.row:hover{background:var(--soft)}
+.row.sel{border-color:var(--accent)}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) 56px;}.row .bar{grid-column:1 / -1;order:3}.row .act{grid-column:1 / -1;order:4}}
+.name{font-weight:600;font-size:13.5px;cursor:pointer}
+.name small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.bar{position:relative;height:16px;background:var(--soft);border-radius:6px;overflow:visible;border:1px solid var(--line)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;opacity:.35;transition:width .3s}
+.fill.on{opacity:1}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.tick::after{content:attr(data-t);position:absolute;top:-17px;left:-12px;font-size:10px;color:var(--muted);white-space:nowrap}
+.pct{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.act{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.act label{font-size:11.5px;color:var(--muted);display:flex;gap:3px;align-items:center;cursor:pointer}
+.badge{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid var(--line)}
+.badge.TP{color:var(--ok);border-color:var(--ok)} .badge.TN{color:var(--muted)}
+.badge.FP,.badge.FN{color:var(--bad);border-color:var(--bad)}
+.slider{grid-column:2 / -1;display:none;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.explore .slider{display:flex}
+.slider input{flex:1;accent-color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button.btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+button.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--soft);border-radius:9px;padding:8px 10px}
+.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.history{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.h{flex:0 0 auto;width:118px;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--soft);padding:0;color:inherit;font:inherit;text-align:left}
+.h img{width:100%;height:76px;object-fit:cover;display:block}
+.h div{font-size:11px;padding:4px 6px;line-height:1.3}
+.full{grid-column:1 / -1}
+.spin{display:none;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:r 1s linear infinite}
+.busy .spin{display:inline-block}
+@keyframes r{to{transform:rotate(360deg)}}
+details{margin-top:12px;font-size:13px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--ink)}
+footer{max-width:1320px;margin:0 auto;padding:4px 20px 24px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Nhận diện bệnh trên lá táo · phân loại đa nhãn</h1>
+    <div class="sub">CS406 · Plant Pathology 2021 – FGVC8 · Một ảnh có thể mang nhiều nhãn cùng lúc</div>
+  </div>
+  <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusText">Đang kết nối…</span></div>
+</header>
+
+<main>
+  <!-- CỘT TRÁI: ẢNH -->
+  <section class="card">
+    <h2><span class="step">1</span> Chọn ảnh lá</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      Kéo thả ảnh vào đây hoặc <b>bấm để chọn</b>. Có thể dán ảnh bằng Ctrl+V.
+    </label>
+    <div id="exWrap" hidden>
+      <div class="note">Ảnh mẫu từ tập test (có nhãn thật để so sánh):</div>
+      <div class="examples" id="examples"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-v="orig">Ảnh gốc</button>
+      <button class="tab" data-v="view">Ảnh mô hình nhìn thấy</button>
+      <button class="tab" data-v="cam">Grad-CAM</button>
+    </div>
+    <div class="viewer" id="viewer"><div class="empty">Chưa có ảnh</div></div>
+    <div class="caption" id="caption"></div>
+    <div class="pipeline" id="pipeline"></div>
+  </section>
+
+  <!-- CỘT PHẢI: KẾT QUẢ -->
+  <section class="card" id="resultCard">
+    <h2><span class="step">2</span> Kết quả dự đoán <span class="spin" id="spin"></span></h2>
+    <div class="verdict" id="verdict"><span class="note">Chọn một ảnh để bắt đầu.</span></div>
+    <div id="warns"></div>
+
+    <div class="rows" id="rows"></div>
+
+    <div class="toolbar">
+      <button class="btn" id="btnExplore" title="Kéo ngưỡng để xem nhãn thay đổi thế nào">Thử thay đổi ngưỡng</button>
+      <button class="btn" id="btnReset" hidden>Khôi phục ngưỡng validation</button>
+      <button class="btn" id="btnClearTruth" title="Bỏ đánh dấu nhãn thật">Xoá nhãn thật</button>
+    </div>
+
+    <div class="score" id="score" hidden></div>
+
+    <details>
+      <summary>Cách đọc kết quả</summary>
+      <ul>
+        <li>Mỗi nhãn có một xác suất <b>độc lập</b> (sigmoid), nên tổng 6 xác suất không bằng 1.</li>
+        <li>Vạch đen trên mỗi thanh là <b>ngưỡng của nhãn đó</b>, chọn trên tập validation. Thanh đậm màu = vượt ngưỡng = nhãn được gán.</li>
+        <li>Nếu không nhãn nào vượt ngưỡng, mô hình gán nhãn có xác suất cao nhất (quy tắc fallback, đã khoá khi đánh giá).</li>
+        <li>Bấm vào tên nhãn để xem <b>Grad-CAM</b> cho nhãn đó: vùng màu nóng là vùng ảnh hưởng nhiều nhất đến xác suất của nhãn.</li>
+        <li>Tích ô <b>"thật"</b> để nhập nhãn đúng của ảnh: trang sẽ đánh dấu TP/FP/FN và tính F1 của riêng ảnh này, đúng công thức sample-wise F1 dùng trong báo cáo.</li>
+        <li>"Thử thay đổi ngưỡng" chỉ để minh hoạ. Kết quả báo cáo luôn dùng ngưỡng validation.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card full">
+    <h2><span class="step">3</span> Lịch sử thử nghiệm trong phiên</h2>
+    <div class="history" id="history"><span class="note">Chưa có lượt nào.</span></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+
+<script>
+"use strict";
+const VN = {
+  healthy: ["Lá khỏe", "không có dấu hiệu bệnh"],
+  scab: ["Ghẻ táo (scab)", "vết nâu ô-liu, thường mờ, dễ nhầm lá khỏe"],
+  frog_eye_leaf_spot: ["Đốm mắt ếch", "đốm tròn nhỏ viền tím-nâu, tâm nhạt"],
+  rust: ["Gỉ sắt (rust)", "đốm cam/vàng nổi rõ"],
+  complex: ["Complex", "nhãn của bộ dữ liệu cho triệu chứng phức tạp, không phải một bệnh riêng"],
+  powdery_mildew: ["Phấn trắng", "lớp bột trắng trên mặt lá"],
+};
+const $ = s => document.querySelector(s);
+const S = { info:null, cur:null, explore:false, view:"orig", history:[] };
+const color = l => getComputedStyle(document.documentElement).getPropertyValue("--c-" + l).trim();
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  if(!r.ok){ let m = r.statusText; try{ m = (await r.json()).detail || m }catch(e){} throw new Error(m) }
+  return r.headers.get("content-type")?.includes("json") ? r.json() : r.blob();
+}
+
+// ---------- khởi động
+async function init(){
+  try{
+    S.info = await api("/api/info");
+    const m = S.info.model || {};
+    $("#dot").classList.add("on");
+    $("#statusText").innerHTML = "";
+    [["Mô hình", m.run_id], ["Kiến trúc", m.arch], ["Ảnh vào", m.img_size + " px"], ["Tiền xử lý", m.preprocess],
+     ["Chạy trên", m.device || S.info.mode]].forEach(([k,v]) => {
+      if(v === undefined || v === null) return;
+      const c = document.createElement("span"); c.className = "chip"; c.textContent = k + ": " + v; $("#status").appendChild(c);
+    });
+    if(String(S.info.mode).startsWith("client")){ const c=document.createElement("span"); c.className="chip"; c.textContent=S.info.mode; $("#status").appendChild(c) }
+    renderExamples(); renderRows(null);
+    const mt = S.info.metrics;
+    $("#footer").textContent = mt && mt.overall
+      ? `Trên tập test (${mt.overall.n} ảnh): sample-F1 ${fmt(mt.overall.sample_f1)}, macro-F1 ${fmt(mt.overall.macro_f1)}. Ngưỡng chọn trên validation. Demo minh hoạ, không thay thế chẩn đoán của chuyên gia.`
+      : "Ngưỡng chọn trên validation. Demo minh hoạ, không thay thế chẩn đoán của chuyên gia.";
+  }catch(e){
+    $("#statusText").textContent = "Không kết nối được máy chủ: " + e.message + " (hãy chạy app.py rồi mở http://127.0.0.1:7860)";
+  }
+}
+const fmt = x => (x === undefined || x === null) ? "–" : Number(x).toFixed(3);
+
+function renderExamples(){
+  const ex = S.info.examples || [];
+  if(!ex.length) return;
+  $("#exWrap").hidden = false;
+  const box = $("#examples"); box.innerHTML = "";
+  ex.forEach(e => {
+    const b = document.createElement("button"); b.className = "ex"; b.title = e.labels;
+    b.innerHTML = `<img loading="lazy" alt="" src="/api/example/${encodeURIComponent(e.name)}"><span>${e.labels}</span>`;
+    b.onclick = async () => {
+      const blob = await api("/api/example/" + encodeURIComponent(e.name));
+      runImage(await blobToDataURL(blob), e.name, e.labels.split(" "));
+    };
+    box.appendChild(b);
+  });
+}
+
+// ---------- chọn ảnh
+const blobToDataURL = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b) });
+async function shrink(dataURL, maxSide=1600){
+  // Ảnh gốc có thể ~4000 px: thu nhỏ trước khi gửi. Máy chủ vẫn resize lại đúng như lúc train (cạnh dài 640).
+  const img = new Image(); img.src = dataURL; await img.decode();
+  const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth*s); c.height = Math.round(img.naturalHeight*s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return { url: c.toDataURL("image/jpeg", 0.92), w: img.naturalWidth, h: img.naturalHeight };
+}
+function onFile(f){ if(f && f.type.startsWith("image/")) blobToDataURL(f).then(u => runImage(u, f.name, null)) }
+$("#file").onchange = e => onFile(e.target.files[0]);
+const drop = $("#drop");
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over") }));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over") }));
+drop.addEventListener("drop", e => onFile(e.dataTransfer.files[0]));
+window.addEventListener("paste", e => { const it = [...e.clipboardData.items].find(i => i.type.startsWith("image/")); if(it) onFile(it.getAsFile()) });
+
+// ---------- dự đoán
+async function runImage(dataURL, name, truth){
+  if(!S.info) return;
+  const small = await shrink(dataURL);
+  S.cur = { name, orig: small.url, origSize:[small.w, small.h], truth: new Set(truth || []), res:null, thr:null, camLabel:null };
+  S.view = "orig"; setTab("orig"); renderViewer();
+  setBusy(true);
+  try{
+    const r = await api("/api/predict", { image: small.url, cam_label: "auto" });
+    S.cur.res = r; S.cur.thr = { ...r.thresholds }; S.cur.camLabel = r.cam_label;
+    renderAll(); pushHistory();
+  }catch(e){ $("#verdict").innerHTML = `<span class="warn">Lỗi: ${e.message}</span>` }
+  finally{ setBusy(false) }
+}
+async function showCam(label){
+  if(!S.cur || !S.cur.res) return;
+  setBusy(true);
+  try{
+    const r = await api("/api/cam", { id: S.cur.res.id, cam_label: label });
+    S.cur.res.cam = r.cam; S.cur.camLabel = r.cam_label; setTab("cam"); renderViewer(); renderRows(S.cur);
+  }catch(e){ alert(e.message) } finally{ setBusy(false) }
+}
+const setBusy = b => $("#resultCard").classList.toggle("busy", b);
+
+// ---------- logic quyết định (giống pp_common.binarize)
+function decide(probs, thr){
+  const L = S.info.labels;
+  const on = L.filter(l => probs[l] >= thr[l]);
+  let fallback = false;
+  if(!on.length && S.info.fallback){ on.push(L.reduce((a,b) => probs[a] >= probs[b] ? a : b)); fallback = true }
+  return { on: new Set(on), fallback };
+}
+function sampleF1(truth, pred){
+  const tp = [...pred].filter(l => truth.has(l)).length;
+  const d = truth.size + pred.size;
+  return d ? 2*tp/d : 0;
+}
+
+// ---------- hiển thị
+function renderAll(){ renderVerdict(); renderRows(S.cur); renderViewer(); renderScore() }
+
+function renderVerdict(){
+  const { res, thr } = S.cur; const d = decide(res.probs, thr);
+  const v = $("#verdict"); v.innerHTML = "";
+  [...d.on].forEach(l => { const s = document.createElement("span"); s.className = "lab"; s.style.background = color(l); s.textContent = VN[l][0]; v.appendChild(s) });
+  const n = document.createElement("span"); n.className = "note";
+  n.textContent = d.on.size > 1 ? `· đa nhãn (${d.on.size} nhãn)` : "· 1 nhãn";
+  v.appendChild(n);
+  const w = $("#warns"); w.innerHTML = "";
+  const add = t => { const x = document.createElement("div"); x.className = "warn"; x.textContent = t; w.appendChild(x) };
+  if(d.fallback) add("Không nhãn nào vượt ngưỡng: mô hình chọn nhãn có xác suất cao nhất (fallback). Mức chắc chắn thấp.");
+  if(d.on.has("healthy") && d.on.size > 1) add("Vừa dự đoán 'healthy' vừa có nhãn bệnh: hai dự đoán mâu thuẫn, nên xem lại ảnh.");
+  if(d.on.has("complex")) add("'complex' là nhãn khó nhất của bộ dữ liệu (F1 thấp nhất trong báo cáo và trong Sci Rep 2026). Nên xem Grad-CAM trước khi kết luận.");
+  if(S.explore) add("Đang dùng ngưỡng tự chỉnh để minh hoạ, không phải ngưỡng validation.");
+}
+
+function renderRows(cur){
+  const L = S.info.labels, box = $("#rows"); box.innerHTML = ""; box.classList.toggle("explore", S.explore);
+  const mt = S.info.metrics && S.info.metrics.per_label;
+  const d = cur && cur.res ? decide(cur.res.probs, cur.thr) : null;
+  const hasTruth = cur && cur.truth.size > 0;
+  L.forEach(l => {
+    const p = cur && cur.res ? cur.res.probs[l] : 0;
+    const t = cur && cur.thr ? cur.thr[l] : S.info.thresholds[l];
+    const on = d ? d.on.has(l) : false;
+    const row = document.createElement("div"); row.className = "row" + (cur && cur.camLabel === l && S.view === "cam" ? " sel" : "");
+    const rel = mt && mt[l] ? `F1 test ${fmt(mt[l].f1)}` : VN[l][1];
+    let badge = "";
+    if(d && hasTruth){
+      const y = cur.truth.has(l); const k = y && on ? "TP" : (!y && on ? "FP" : (y && !on ? "FN" : "TN"));
+      badge = `<span class="badge ${k}" title="${({TP:"đúng có nhãn",FP:"gán thừa",FN:"bỏ sót",TN:"đúng không có"})[k]}">${k}</span>`;
+    }
+    row.innerHTML = `
+      <div class="name" title="Bấm để xem Grad-CAM cho nhãn này">${VN[l][0]}<small>${l} · ${rel}</small></div>
+      <div class="bar"><div class="fill ${on ? "on" : ""}" style="width:${(p*100).toFixed(1)}%;background:${color(l)}"></div>
+        <div class="tick" style="left:calc(${(t*100).toFixed(1)}% - 1px)" data-t="ngưỡng ${t.toFixed(2)}"></div></div>
+      <div class="pct">${cur && cur.res ? (p*100).toFixed(1) + "%" : "–"}</div>
+      <div class="act">${badge}<label title="Nhãn thật của ảnh"><input type="checkbox" ${cur && cur.truth.has(l) ? "checked" : ""} ${cur ? "" : "disabled"}> thật</label></div>
+      <div class="slider">ngưỡng <input type="range" min="0.05" max="0.95" step="0.01" value="${t}"> <span>${t.toFixed(2)}</span></div>`;
+    row.querySelector(".name").onclick = () => showCam(l);
+    row.querySelector("input[type=checkbox]").onchange = e => { e.target.checked ? cur.truth.add(l) : cur.truth.delete(l); renderAll(); updateHistory() };
+    const sl = row.querySelector("input[type=range]");
+    sl.oninput = e => { if(!cur || !cur.res) return; cur.thr[l] = parseFloat(e.target.value); renderVerdict(); renderRows(cur); renderScore() };
+    box.appendChild(row);
+  });
+}
+
+function renderViewer(){
+  const v = $("#viewer"), c = S.cur;
+  if(!c){ v.innerHTML = '<div class="empty">Chưa có ảnh</div>'; return }
+  const r = c.res;
+  const src = S.view === "orig" ? c.orig : (S.view === "view" ? r && r.view : r && r.cam);
+  v.innerHTML = src ? `<img alt="" src="${src}">` : '<div class="empty">Đang xử lý…</div>';
+  const cap = {
+    orig: `Ảnh gốc: ${c.origSize[0]}×${c.origSize[1]} px${c.name ? " · " + c.name : ""}`,
+    view: r ? `Ảnh sau tiền xử lý "${r.sizes.preprocess}" và resize ${r.sizes.input[0]}×${r.sizes.input[1]}: đây đúng là thứ mô hình nhận vào.` : "",
+    cam: r ? `Grad-CAM cho nhãn "${VN[c.camLabel][0]}" (p = ${(r.probs[c.camLabel]*100).toFixed(1)}%). Bấm tên nhãn bên phải để đổi.` : "",
+  }[S.view];
+  $("#caption").textContent = cap;
+  const pl = $("#pipeline"); pl.innerHTML = "";
+  if(r){
+    const steps = [`Ảnh ${r.sizes.original[0]}×${r.sizes.original[1]}`, `Resize cạnh dài ${Math.max(...r.sizes.resized)} px`,
+      `Tiền xử lý: ${r.sizes.preprocess}`, `Vào mô hình ${r.sizes.input[0]}×${r.sizes.input[1]}`, "6 xác suất sigmoid",
+      "So với ngưỡng từng nhãn", `Nhãn · ${r.timing_ms} ms`];
+    steps.forEach((s,i) => { if(i){ const a = document.createElement("span"); a.className = "arr"; a.textContent = "→"; pl.appendChild(a) }
+      const p = document.createElement("span"); p.className = "p"; p.textContent = s; pl.appendChild(p) });
+  }
+}
+
+function renderScore(){
+  const c = S.cur, box = $("#score");
+  if(!c || !c.res || !c.truth.size){ box.hidden = true; return }
+  const d = decide(c.res.probs, c.thr);
+  const tp = [...d.on].filter(l => c.truth.has(l)).length;
+  const exact = d.on.size === c.truth.size && tp === c.truth.size;
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="kpi"><b>${sampleF1(c.truth, d.on).toFixed(3)}</b><span>F1 của ảnh = 2·${tp} / (${c.truth.size} + ${d.on.size})</span></div>
+    <div class="kpi"><b>${exact ? "Có" : "Không"}</b><span>Đúng toàn bộ tập nhãn (exact match)</span></div>
+    <div class="kpi"><b>${tp}/${c.truth.size}</b><span>Nhãn thật được tìm thấy</span></div>
+    <div class="kpi"><b>${d.on.size - tp}</b><span>Nhãn gán thừa</span></div>`;
+}
+
+function setTab(v){ S.view = v; document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === v)) }
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => { setTab(t.dataset.v); renderViewer(); if(S.cur && S.cur.res) renderRows(S.cur) });
+
+$("#btnExplore").onclick = () => { S.explore = !S.explore; $("#btnExplore").textContent = S.explore ? "Tắt chỉnh ngưỡng" : "Thử thay đổi ngưỡng";
+  $("#btnReset").hidden = !S.explore; if(S.cur && S.cur.res){ if(!S.explore) S.cur.thr = { ...S.cur.res.thresholds }; renderAll() } else renderRows(null) };
+$("#btnReset").onclick = () => { if(S.cur && S.cur.res){ S.cur.thr = { ...S.cur.res.thresholds }; renderAll() } };
+$("#btnClearTruth").onclick = () => { if(S.cur){ S.cur.truth.clear(); renderAll(); updateHistory() } };
+
+// ---------- lịch sử
+function pushHistory(){ S.history.unshift(S.cur); S.history = S.history.slice(0, 24); renderHistory() }
+function updateHistory(){ renderHistory() }
+function renderHistory(){
+  const box = $("#history"); box.innerHTML = "";
+  if(!S.history.length){ box.innerHTML = '<span class="note">Chưa có lượt nào.</span>'; return }
+  S.history.forEach(h => {
+    if(!h.res) return;
+    const d = decide(h.res.probs, h.res.thresholds);
+    const f1 = h.truth.size ? ` · F1 ${sampleF1(h.truth, d.on).toFixed(2)}` : "";
+    const b = document.createElement("button"); b.className = "h";
+    b.innerHTML = `<img alt="" src="${h.orig}"><div>${[...d.on].map(l => VN[l][0]).join(", ")}${f1}</div>`;
+    b.onclick = () => { S.cur = h; S.cur.thr = { ...h.res.thresholds }; S.explore = false; $("#btnExplore").textContent = "Thử thay đổi ngưỡng"; $("#btnReset").hidden = true; setTab("orig"); renderAll() };
+    box.appendChild(b);
+  });
+}
+
+init();
+</script>
+</body>
+</html>

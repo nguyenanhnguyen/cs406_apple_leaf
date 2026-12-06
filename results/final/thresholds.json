@@ -1,0 +1,13 @@
+{
+  "run_id": "effb3_384",
+  "kind": "cnn",
+  "fallback": true,
+  "thresholds": {
+    "healthy": 0.77,
+    "scab": 0.74,
+    "frog_eye_leaf_spot": 0.64,
+    "rust": 0.64,
+    "complex": 0.16,
+    "powdery_mildew": 0.31
+  }
+}

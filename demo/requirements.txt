@@ -1,0 +1,11 @@
+# Chế độ local/server (có mô hình). Bản torch CPU nhẹ hơn:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+timm
+gradio>=5.0
+opencv-python
+pillow
+numpy
+pandas
+# Chế độ client chỉ cần: gradio, gradio_client, opencv-python, numpy, pandas, pillow
+gradio_client
