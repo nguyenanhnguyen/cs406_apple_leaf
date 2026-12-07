@@ -2,8 +2,8 @@
 
 Mỗi ảnh lá táo có thể mang một hoặc nhiều nhãn trong 6 nhãn: `healthy`, `scab`, `frog_eye_leaf_spot`, `rust`, `complex`, `powdery_mildew`. Nhóm so sánh 3 phương pháp, từ đặc trưng thủ công đến CNN, và phân tích yếu tố nào thực sự giúp ích.
 
-- Dữ liệu: 18.632 ảnh train của cuộc thi trên Kaggle.
-- Chia tập theo bài báo Sci Rep 2026, nên so sánh được trực tiếp với bài báo.
+- Dữ liệu: 18.632 ảnh train của [cuộc thi trên Kaggle](https://www.kaggle.com/competitions/plant-pathology-2021-fgvc8).
+- Chia tập theo bài báo [Sci Rep 2026](https://www.nature.com/articles/s41598-026-50175-0) (file chia tập lấy từ [repo GitHub của tác giả](https://github.com/soroushtou/Plant-Pathology-2021---MultiLabel-Dataset)), nên so sánh được trực tiếp với bài báo.
   - Train 13.005 / val 1.858 / test 3.727 ảnh.
   - Loại 42 ảnh: 32 ảnh trùng nhau nhưng nhãn mâu thuẫn, 10 ảnh trùng với tập test.
 - Độ đo chính: **sample-wise F1**, kèm macro-F1 và F1 từng nhãn.
@@ -116,3 +116,12 @@ Mỗi mô hình được lưu thành thư mục `runs/<tên>/` (`best.pt` hoặc
 Lưu ý:
 - Chỉ output của bản **commit** mới được lưu và dùng được làm input. Chạy *Run All* trong editor thì không.
 - Input gắn từ notebook khác là bản chụp của một version cụ thể. Nếu notebook nguồn chạy lại, phải cập nhật version của input.
+
+## Tài liệu tham khảo
+
+- **Cuộc thi:** [Plant Pathology 2021 – FGVC8 (Kaggle)](https://www.kaggle.com/competitions/plant-pathology-2021-fgvc8). Nguồn dữ liệu, metric Mean F1, tập test ẩn.
+- **Tài liệu của nhóm tổ chức:** [Plant Pathology 2021 Challenge (FGVC8, CVPR 2021)](https://vision.cornell.edu/se3/wp-content/uploads/2021/09/029.pdf). Mô tả bộ dữ liệu 2021; top Private của cuộc thi là 0,883.
+- **Bộ dữ liệu 2020:** [Thapa et al., 2020 – The Plant Pathology Challenge 2020 data set](https://doi.org/10.1002/aps3.11390). Phiên bản trước của bộ dữ liệu.
+- **Bài báo được tái lập:** [Toutounchian et al., *Deep learning for apple leaf disease diagnosis: a comparative study with CNNs and transformers*, Sci Rep 16:24134 (2026)](https://www.nature.com/articles/s41598-026-50175-0). Nguồn của cách chia tập, cấu hình ConvNeXt-T và bảng F1 từng nhãn (Table 8).
+- **Repo chia tập của bài báo:** [soroushtou/Plant-Pathology-2021---MultiLabel-Dataset](https://github.com/soroushtou/Plant-Pathology-2021---MultiLabel-Dataset). Notebook 01 tải file chia tập từ đây.
+- **Bài tham khảo thêm:** [Vora & Padalia, 2022 – An Ensemble of CNNs to Detect Foliar Diseases in Apple Plants (arXiv:2210.00298)](https://arxiv.org/abs/2210.00298). Kết quả trên cùng bộ dữ liệu nhưng tự chia tập riêng, nên chỉ dùng để tham khảo.
