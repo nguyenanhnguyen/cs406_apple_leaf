@@ -102,7 +102,7 @@ Mốc top Private của cuộc thi: 0,883.
 10. **Luồng tách lá / nền trống.** Cắt lá theo ngưỡng HSV chỉ thành công 0,3% ảnh, vì nền ảnh cũng là lá xanh. Một thành viên gần như không có kết quả để trình bày.
 11. **Không có đối chứng cho học chuyển giao.** Chưa có cấu hình train từ đầu hoặc đóng băng backbone, nên chưa thể nói học chuyển giao đóng góp bao nhiêu.
 12. **Số liệu bài báo chưa đối chiếu với bản toàn văn.**
-    - Table 8 của Sci Rep (F1 từng nhãn của ConvNeXt-T và SwinV2-T).
+    - ~~Table 8 của Sci Rep~~: đã đối chiếu với PDF (`documents/s41598-026-50175-0.pdf`), khớp cả 12 số. Lưu ý: số bài báo là trung bình 5 mô hình 5-fold với ngưỡng tối ưu bằng SOA; "F1-score" trong bài là macro-F1 (ConvNeXt-T 0,916, SwinV2-T 0,916), "accuracy" là exact match (0,903).
     - Hai con số của Vora & Padalia (ensemble 0,9001, ResNet50 0,8552). Theo tóm tắt arXiv, bài này dùng Xception + InceptionResNet + MobileNet, nên con số ResNet50 có thể sai.
 13. **Còn chờ chạy lại notebook 03 bằng bản mới:**
     - p-value cho EffB3 so với ConvNeXt;

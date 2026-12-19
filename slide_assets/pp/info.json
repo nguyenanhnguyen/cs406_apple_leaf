@@ -1,0 +1,15 @@
+{
+ "a": {
+  "image": "f4adca8ac8b81778.jpg",
+  "mean_V": 0.677
+ },
+ "m": {
+  "image": "f4adca8ac8b81778.jpg",
+  "frac_m0": 0.97,
+  "n_components": 1,
+  "frac_largest": 0.975,
+  "bbox_frac": 1.0,
+  "leaf_mask_valid": false,
+  "leaf_crop_cropped": false
+ }
+}
