@@ -26,7 +26,7 @@ Top Private của cuộc thi là 0,883.
   - tăng độ phân giải 256 → 384 px: +0,011;
   - EfficientNet-B3 so với ResNet18: +0,009;
   - tăng cường dữ liệu: +0,009.
-- **Hai cải tiến làm kết quả kém đi một chút** (−0,005 đến −0,006, có ý nghĩa):
+- **Hai cải tiến không giúp, có xu hướng giảm nhẹ** (−0,005 đến −0,006, cỡ 1,5 lần độ lệch giữa các seed):
   - tiền xử lý CLAHE;
   - loss cân bằng nhãn (`bce_posw`).
 - **CLAHE chỉ giúp SVM.** Cắt vùng lá theo ngưỡng màu thất bại (thành công 0,3% ảnh), vì nền ảnh cũng màu xanh.
