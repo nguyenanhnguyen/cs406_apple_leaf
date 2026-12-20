@@ -810,7 +810,7 @@ main.append(("gradcam", s))
 # ---------- Demo ----------
 s = new_slide("5. Kết quả · Demo", "Demo ứng dụng nhận diện bệnh lá táo",
               "Tải ảnh lá → nhãn dự đoán, xác suất và ngưỡng của từng nhãn")
-placeholder(s, LEFT, 186, 800, 520, "Ảnh chụp màn hình hoặc video demo\n(chạy demo/app.py với results/final – chưa thực hiện)")
+placeholder(s, LEFT, 186, 800, 520, "Chèn ảnh chụp màn hình demo\n(gợi ý: một ảnh đa nhãn, thấy rõ xác suất, ngưỡng và Grad-CAM)")
 xr = LEFT + 832; wr = RIGHT - xr
 box(s, xr, 186, wr, 300)
 header(s, xr + 24, 206, wr - 48, "CHỨC NĂNG")
@@ -823,7 +823,10 @@ hw2 = (wr - 24) / 2
 box(s, xr, 506, hw2, 200, fill=CARD)
 text(s, xr + 18, 526, hw2 - 36, 44, "41 MB", size=32, color=NAVY, font=F_BOLD)
 text(s, xr + 18, 576, hw2 - 36, 60, "dung lượng model.pt", size=14, color=BODY)
-placeholder(s, xr + hw2 + 24, 506, hw2, 200, "Tốc độ suy luận\nms/ảnh: chưa đo", size=15)
+box(s, xr + hw2 + 24, 506, hw2, 200, fill=CARD)
+text(s, xr + hw2 + 42, 526, hw2 - 36, 44, "≈ 95 ms", size=32, color=NAVY, font=F_BOLD)
+text(s, xr + hw2 + 42, 576, hw2 - 36, 120,
+     ["mỗi ảnh, gồm Grad-CAM", "GPU laptop RTX 2050", "CPU i5-13420H: ≈ 0,6 s"], size=14, color=BODY, spacing=4)
 main.append(("demo", s))
 
 # ---------- Kết luận và hướng phát triển ----------
